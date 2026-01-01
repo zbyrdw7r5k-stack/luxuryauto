@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>Luxury Auto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Google Fonts (similar to your design) -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #252a33;
+      --bg-darker: #1f232a;
+      --copper: #c98657;
+      --text-light: #ffffff;
+      --text-muted: #d0d3db;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* HEADER */
+
+    header {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .logo-row img {
+      height: 26px;
+      object-fit: contain;
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: var(--copper);
+      border-radius: 10px;
+    }
+
+    /* MOBILE MENU OVERLAY */
+
+    #mobileMenu {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    #mobileMenu .close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      font-size: 34px;
+      cursor: pointer;
+    }
+
+    #mobileMenu ul {
+      list-style: none;
+      text-align: center;
+    }
+
+    #mobileMenu li {
+      margin: 24px 0;
+    }
+
+    #mobileMenu a {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    /* HERO */
+
+    .hero {
+      background: #111 url("hero-range-rover.jpg") center/cover no-repeat;
+      color: var(--text-light);
+      padding: 40px 20px 36px;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(to bottom, rgba(37,42,51,0.8), rgba(37,42,51,0.95));
+      padding: 28px 18px 36px;
+    }
+
+    .hero-tag {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-family: "Playfair Display", serif;
+      font-size: 26px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    /* BANK LEASING SECTION */
+
+    .section {
+      padding: 28px 20px;
+      background: #f7f4f1;
+      color: #333842;
+    }
+
+    .section.dark {
+      background: var(--bg-dark);
+      color: var(--text-light);
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      text-align: center;
+      font-size: 20px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 18px;
+    }
+
+    .section p {
+      font-size: 14px;
+      color: #444b55;
+    }
+
+    .section.dark p {
+      color: var(--text-muted);
+    }
+
+    /* FEATURED CAR */
+
+    .featured-car {
+      position: relative;
+      color: var(--text-light);
+    }
+
+    .featured-car-img {
+      position: relative;
+    }
+
+    .featured-car-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0,0,0,0.1));
+    }
+
+    .featured-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 20px 26px;
+    }
+
+    .featured-tag {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 8px;
+    }
+
+    .featured-title {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .featured-text {
+      font-size: 13px;
+      margin-bottom: 18px;
+      max-width: 90%;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background: #ffffff;
+      color: #000000;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* FOOTER INFO BLOCKS */
+
+    .info-block {
+      padding: 24px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .info-title {
+      color: var(--copper);
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .info-text {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .info-text a {
+      text-decoration: underline;
+    }
+
+    .info-separator {
+      height: 1px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.18);
+      margin-top: 18px;
+    }
+
+    @media (min-width: 768px) {
+      header {
+        padding: 18px 48px;
+      }
+      .hero {
+        padding: 70px 0 40px;
+      }
+      .hero-overlay {
+        max-width: 620px;
+        margin-left: 48px;
+        border-radius: 4px;
+        padding: 32px 32px 40px;
+      }
+      .hero-title {
+        font-size: 34px;
+      }
+      .section,
+      .info-block {
+        padding-left: 48px;
+        padding-right: 48px;
+      }
+      .featured-content {
+        padding-left: 48px;
+        padding-right: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-row">
+      <img src="luxury-logo.png" alt="Luxury Auto">
+      <div class="nav-divider"></div>
+      <img src="land-rover-logo.png" alt="Land Rover">
+    </div>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </header>
+
+  <!-- MOBILE MENU -->
+  <nav id="mobileMenu">
+    <div class="close" onclick="toggleMenu()">✕</div>
+    <ul>
+      <li><a href="#">HOME</a></li>
+      <li><a href="#cars">CARS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+      <li><a href="#news">NEWS</a></li>
+      <li><a href="#sold">SOLD</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <div class="hero-tag">LUXURY AUTO</div>
+      <h1 class="hero-title">EXPERIENCE<br>DRIVING LUXURY</h1>
+    </div>
+  </section>
+
+  <!-- BANK LEASING -->
+  <section class="section">
+    <h2 class="section-title">BANK LEASING</h2>
+    <p>
+      Ofertat e veturave me bank leasing, tek ne mund t’i gjeni ofertat më të mira bankare për veturen që kërkoni.
+    </p>
+  </section>
+
+  <!-- FEATURED CAR -->
+  <section id="cars" class="featured-car">
+    <div class="featured-car-img">
+      <img src="porsche-cayenne.jpg" alt="Porsche Cayenne Coupé MY25">
+    </div>
+
+    <div class="featured-content">
+      <div class="featured-tag">FEATURED CAR</div>
+      <h2 class="featured-title">PORSCHE CAYENNE COUPÉ MY25</h2>
+      <p class="featured-text">
+        Përzierje perfekte e fuqisë dhe elegancës, me performancë të shkëlqyer dhe teknologji moderne.
+        Cayenne Coupé sjell komoditet, stil dhe eksperiencë premium në çdo udhëtim.
+      </p>
+      <a class="btn" href="https://luxuryauto-ks.com/car/porsche-cayenne-coupe-my25/" target="_blank" rel="noopener">
+        VIEW OFFER
+      </a>
+    </div>
+  </section>
+
+  <!-- VISIT US -->
+  <section class="section dark" id="contact">
+    <div class="info-block">
+      <div class="info-title">Visit Us</div>
+      <p class="info-text">
+        Luxury Auto Magistralja Prishtinë - Ferizaj (km 3-të) 10000 Prishtinë, Kosovë<br>
+        <a href="https://maps.app.goo.gl/zp4M6PtyEm7Gtfpx6?g_st=ipc" target="_blank" rel="noopener">
+          https://bit.ly/luxuryautogooglemaps
+        </a>
+      </p>
+      <div class="info-separator"></div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-title">Get in Touch</div>
+      <p class="info-text">
+        CEO: +383 44 600 000<br>
+        Sales: +383 49 760 700<br>
+        Admin: +383 49 760 700<br>
+        <a href="mailto:luxuryautoshpk@gmail.com">luxuryautoshpk@gmail.com</a>
+      </p>
+      <div class="info-separator"></div>
+    </div>
+
+    <div class="info-block" id="news">
+      <div class="info-title">Follow us on</div>
+      <p class="info-text">
+        <a href="https://bit.ly/luxuryautoshpkinstagram" target="_blank" rel="noopener">Instagram</a><br>
+        <a href="https://bit.ly/luxuryautoshpkfacebook" target="_blank" rel="noopener">Facebook</a><br>
+        <a href="https://tinyurl.com/luxuryautoshpktiktok" target="_blank" rel="noopener">TikTok</a><br>
+        <a href="https://tinyurl.com/luxuryautoshpkyoutube" target="_blank" rel="noopener">YouTube</a>
+      </p>
+    </div>
+  </section>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("mobileMenu");
+      menu.style.display = (menu.style.display === "flex") ? "none" : "flex";
+    }
+  </script>
+</body>
+</html>
